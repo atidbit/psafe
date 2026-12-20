@@ -1,0 +1,32 @@
+{
+  "name": "PSafe Toolkit",
+  "short_name": "PSafe Toolkit",
+  "description": "Pocket scripts, a daily leadership habit, and a private psychological safety self-check for team leads.",
+  "start_url": "/toolkit/",
+  "scope": "/toolkit/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/toolkit/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/toolkit/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/toolkit/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

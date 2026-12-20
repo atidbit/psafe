@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PSafe Toolkit</title>
+  <meta name="description" content="Pocket scripts, a daily leadership habit, and a private psychological safety self-check for team leads. Everything stays on your device.">
+  <meta name="author" content="PSafe Project">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PSafe Toolkit">
+  <meta name="application-name" content="PSafe Toolkit">
+  <link rel="manifest" href="/toolkit/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/toolkit/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/toolkit/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/toolkit/icons/icon-192.png">
+  <link rel="stylesheet" href="/toolkit/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="/toolkit/icons/icon-192.png" width="36" height="36" alt="">
+        <div>
+          <p class="brand-kicker"><a href="https://psafe.org/">psafe.org</a></p>
+          <h1>PSafe Toolkit</h1>
+        </div>
+      </div>
+      <p class="privacy-chip">Private on this device</p>
+    </header>
+
+    <div id="a2hs" class="a2hs" hidden>
+      <p><strong>Add to Home Screen.</strong> In Safari, tap Share, then Add to Home Screen. The toolkit opens like an app, and your notes stay on this phone.</p>
+      <button type="button" class="icon-btn" id="a2hs-dismiss" aria-label="Dismiss Add to Home Screen hint">Dismiss</button>
+    </div>
+
+    <main id="main" class="main" tabindex="-1">
+      <section id="panel-coach" class="panel" data-panel="coach" hidden>
+        <header class="panel-head">
+          <h2>Manager Pocket Coach</h2>
+          <p>Pull up a script in about 30 seconds before a hard conversation. Use the words as a starting point, then say them in your own voice.</p>
+        </header>
+
+        <div class="pill-row" id="coach-pills" role="toolbar" aria-label="Filter scripts by situation"></div>
+
+        <p class="filter-status" id="coach-status" aria-live="polite"></p>
+        <div id="coach-list" class="card-list"></div>
+      </section>
+
+      <section id="panel-habit" class="panel" data-panel="habit" hidden>
+        <header class="panel-head">
+          <h2>Daily Leadership Micro-Habit</h2>
+          <p>One small practice for today. Read it, try it once, and check in if you did. No streaks to protect. Just a quiet record for yourself.</p>
+        </header>
+        <div id="habit-card"></div>
+        <div id="habit-history" class="history-block"></div>
+      </section>
+
+      <section id="panel-check" class="panel" data-panel="check" hidden>
+        <header class="panel-head">
+          <h2>Quick Psychological Safety Self-Assessment</h2>
+          <p>An informal personal reflection for team leads. It is not a clinical tool, not a validated diagnostic, and not a score for your team. Answer for how you lead right now.</p>
+        </header>
+        <div id="check-root"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Reflections, favorites, and assessment results stay in this browser’s <code>localStorage</code>. Nothing is sent to a server.</p>
+      <p><a href="https://psafe.org/">Back to psafe.org</a> · <a href="https://psafe.org/blog/">PSafe blog</a></p>
+      <p><button type="button" class="text-btn" id="reset-data">Reset local data</button></p>
+    </footer>
+  </div>
+
+  <nav class="tabbar" aria-label="Toolkit sections">
+    <button type="button" class="tab" data-tab="coach" aria-controls="panel-coach">
+      <span class="tab-icon" aria-hidden="true">💬</span>
+      <span>Pocket Coach</span>
+    </button>
+    <button type="button" class="tab" data-tab="habit" aria-controls="panel-habit">
+      <span class="tab-icon" aria-hidden="true">☀</span>
+      <span>Daily Habit</span>
+    </button>
+    <button type="button" class="tab" data-tab="check" aria-controls="panel-check">
+      <span class="tab-icon" aria-hidden="true">☑</span>
+      <span>Self-Check</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="reset-dialog" class="dialog">
+    <form method="dialog">
+      <h2>Reset local data?</h2>
+      <p>This clears favorites, daily check-ins, and self-assessment history stored on this device. It cannot be undone.</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Keep my data</button>
+        <button type="submit" value="confirm" class="btn btn-danger" id="reset-confirm">Reset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/toolkit/js/data.js"></script>
+  <script src="/toolkit/js/app.js"></script>
+</body>
+</html>
