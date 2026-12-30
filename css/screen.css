@@ -215,7 +215,9 @@ ul.posts span {
 }
 
 #post img {
-  max-width: 42em;
+  display: block;
+  max-width: 100%;
+  height: auto;
   padding: 1em 0;
 }
 
