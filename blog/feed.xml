@@ -24,7 +24,7 @@ sitemap: false
       <guid isPermaLink="true">https://psafe.org{{ post.url }}</guid>
       <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
       <description>{{ post.description | xml_escape }}</description>
-      <content:encoded><![CDATA[{{ post.content }}]]></content:encoded>
+      <content:encoded><![CDATA[{{ post.content | replace: 'src="/', 'src="https://psafe.org/' | replace: 'href="/', 'href="https://psafe.org/' }}]]></content:encoded>
     </item>
     {% endif %}
   {% endif %}
